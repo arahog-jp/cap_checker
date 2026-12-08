@@ -87,12 +87,12 @@
 <body>
 <div class="wrap">
   <h1>上限値検証家具選定ツール</h1>
-  <p class="lead">ポケモンの「おもちゃ上限」「かざりつけ上限」を、ゲームの中で確かめるための家具(きゅうけい1つ・かざりつけ3つ・おもちゃ2つ)を選ぶページです。ポケモンと家具のデータは、<a href="https://arahog-jp.github.io/">ぽこあ最適施設診断ツール</a>の <code>data.js</code>(データジェイエス。ツールのデータが入ったファイル)を使います。まだ data.js に入っていない新しいポケモンは、「2」で、名前と好きなものを入れれば調べられます。このページは、あなたのブラウザの中だけで動きます(入れた内容は、どこにも送られません)。</p>
+  <p class="lead">ポケモンの「おもちゃ上限」「かざりつけ上限」を、ゲームの中で確かめるための家具(きゅうけい1つ・かざりつけ3つ・おもちゃ2つ)を選ぶページです。ポケモンと家具のデータは、<a href="https://arahog-jp.github.io/">ぽこあ最適施設診断ツール</a>の <code>data.js</code>(データジェイエス。ツールのデータが入ったファイル)を使います。まだ data.js に入っていない新しいポケモンは、「4」で、名前と好きなものを入れれば調べられます。このページは、あなたのブラウザの中だけで動きます(入れた内容は、どこにも送られません)。</p>
 
   <!-- 1. データの読み込み -->
   <div class="card" id="cardD">
     <h2><span class="no">1</span>データ(data.js)の読み込み</h2>
-    <p>ページを開くと、ぽこあ最適施設診断ツールの data.js を、自動で読み込みます。下の枠が緑色になっていれば、そのまま「2」「3」へ進めます。</p>
+    <p>ページを開くと、ぽこあ最適施設診断ツールの data.js を、自動で読み込みます。下の枠が緑色になっていれば、そのまま「2」〜「4」へ進めます(data.js にまだいないポケモンは、先に「4」で手入力します)。</p>
     <div class="status" id="stD">data.js を読み込んでいます…</div>
     <details><summary>読み込めないとき・自分の data.js を使いたいとき</summary>
       <ol>
@@ -104,30 +104,26 @@
     </details>
   </div>
 
-  <!-- 2. 手入力のポケモン -->
-  <div class="card man" id="cardM">
-    <h2><span class="no">2</span>data.js にまだいないポケモンを、手で入れる(必要なときだけ)</h2>
-    <p>新しく出たポケモンが、まだ data.js に入っていないときに使います。名前と「好きなもの」5つを入れて「追加する」を押すと、「3」「4」で、ほかのポケモンと同じように選べるようになります(名前の後ろに「手入力」の印が付きます)。入れたポケモンは、このブラウザに覚えておきます(次に開いたときも残ります)。</p>
+  <!-- 2. 範囲でまとめてグループ分け -->
+  <div class="card koko" id="cardG">
+    <h2><span class="no">2</span>たくさんのポケモンを、自動でグループに分けて選ぶ(0つ完全不一致)</h2>
+    <p>data.js の並び順(図鑑の順)で、「はじめのポケモン」から「おわりのポケモン」までの全員(住めないポケモンは除く)を、<b>好物の属性が似たグループ</b>に自動で分けて、グループごとに、全員の好物にも苦手にも1つも当たらない家具(きゅうけい1・かざりつけ3・おもちゃ2)を選びます。追加コンテンツで増えたポケモンを、まとめて調べるときに使います。1つの家に住める数(4匹)は、考えません。</p>
     <ol>
-      <li>「名前」の四角をクリックして、ポケモンの名前を入れます。</li>
-      <li>「好きなもの1」〜「好きなもの5」の▼をクリックして、それぞれ選びます(5つ、ちがうものを選びます)。</li>
-      <li>(わかるときだけ)「苦手」「サイズ」「好きな味」も、▼をクリックして選びます。<b>苦手</b>は、わかるなら入れてください(苦手の属性をもつ家具を、選ばないようにするため)。<b>サイズ</b>は、きゅうけいの家具の大きさを決めるのに使います(わからないときは「1」として扱います)。<b>好きな味</b>は、「1つ一致」で調べるときだけ使います。</li>
-      <li>「追加する」ボタンをクリックします。下の一覧に出れば、完了です。</li>
+      <li>「はじめ」の四角をクリックして、範囲のいちばん最初のポケモンの名前を入れます(一覧から選べます)。</li>
+      <li>「おわり」の四角をクリックして、範囲のいちばん最後のポケモンの名前を入れます(おわりのポケモンもふくみます。空のままにすると、data.js のいちばん最後のポケモンまでになります)。</li>
+      <li>「4」で手入力したポケモンもいっしょに分けるときは、「手入力したポケモンも入れる」にチェックを入れます(手入力したポケモンだけを分けるときは、「はじめ」と「おわり」を空のままにします)。</li>
+      <li>「グループ分けして家具を選ぶ」ボタンをクリックします。下に、グループごとのポケモンと家具が出ます。</li>
+      <li>(必要なときだけ)「結果をコピーする」ボタンで、Excel やメモ帳に貼り付けられる形で、コピーします。</li>
     </ol>
-    <div class="man-pick">
-      <label for="mName">名前</label><input id="mName" class="txt" type="text" autocomplete="off" placeholder="例：ニャオハ">
-      <label for="mL1">好きなもの1</label><select id="mL1" class="sel"></select>
-      <label for="mL2">好きなもの2</label><select id="mL2" class="sel"></select>
-      <label for="mL3">好きなもの3</label><select id="mL3" class="sel"></select>
-      <label for="mL4">好きなもの4</label><select id="mL4" class="sel"></select>
-      <label for="mL5">好きなもの5</label><select id="mL5" class="sel"></select>
-      <label for="mDis">苦手</label><select id="mDis" class="sel"></select>
-      <label for="mSize">サイズ</label><select id="mSize" class="sel"><option value="">(わからない)</option><option value="1">1</option><option value="2">2</option><option value="4">4</option></select>
-      <label for="mTaste">好きな味</label><select id="mTaste" class="sel"><option value="">(わからない)</option><option>あまい</option><option>からい</option><option>しぶい</option><option>すっぱい</option><option>にがい</option></select>
+    <div class="koko-pick">
+      <label for="kgFrom">はじめ</label><input id="kgFrom" class="txt" list="kgList" autocomplete="off" placeholder="例：カジッチュ">
+      <label for="kgTo">おわり</label><input id="kgTo" class="txt" list="kgList" autocomplete="off" placeholder="(空なら、いちばん最後まで)">
     </div>
-    <div class="row"><button id="mAdd" class="man" type="button" disabled>追加する</button></div>
-    <div class="status" id="stM">「1」で data.js を読み込むと、好きなものを選べるようになります。</div>
-    <div id="mList"></div>
+    <datalist id="kgList"></datalist>
+    <label class="chk"><input type="checkbox" id="kgMan" checked><span>手入力したポケモンも入れる(「4」で入れたポケモン)</span></label>
+    <div class="row"><button id="kgRun" type="button" disabled>グループ分けして家具を選ぶ</button><button id="kgCopy" class="sub" type="button" disabled>結果をコピーする</button></div>
+    <div class="status" id="stG">「1」で data.js を読み込むと、ボタンが押せるようになります。</div>
+    <div id="kgOut" class="koko-out"></div>
   </div>
 
   <!-- 3. ポケモンを選んで家具を選ぶ -->
@@ -164,26 +160,30 @@
     <div id="kokoOut" class="koko-out"></div>
   </div>
 
-  <!-- 4. 範囲でまとめてグループ分け -->
-  <div class="card koko" id="cardG">
-    <h2><span class="no">4</span>たくさんのポケモンを、自動でグループに分けて選ぶ(0つ完全不一致)</h2>
-    <p>data.js の並び順(図鑑の順)で、「はじめのポケモン」から「おわりのポケモン」までの全員(住めないポケモンは除く)を、<b>好物の属性が似たグループ</b>に自動で分けて、グループごとに、全員の好物にも苦手にも1つも当たらない家具(きゅうけい1・かざりつけ3・おもちゃ2)を選びます。追加コンテンツで増えたポケモンを、まとめて調べるときに使います。1つの家に住める数(4匹)は、考えません。</p>
+  <!-- 4. 手入力のポケモン -->
+  <div class="card man" id="cardM">
+    <h2><span class="no">4</span>data.js にまだいないポケモンを、手で入れる(必要なときだけ)</h2>
+    <p>新しく出たポケモンが、まだ data.js に入っていないときに使います。名前と「好きなもの」5つを入れて「追加する」を押すと、「2」「3」で、ほかのポケモンと同じように選べるようになります(名前の後ろに「手入力」の印が付きます)。入れたポケモンは、このブラウザに覚えておきます(次に開いたときも残ります)。</p>
     <ol>
-      <li>「はじめ」の四角をクリックして、範囲のいちばん最初のポケモンの名前を入れます(一覧から選べます)。</li>
-      <li>「おわり」の四角をクリックして、範囲のいちばん最後のポケモンの名前を入れます(おわりのポケモンもふくみます。空のままにすると、data.js のいちばん最後のポケモンまでになります)。</li>
-      <li>「2」で手入力したポケモンもいっしょに分けるときは、「手入力したポケモンも入れる」にチェックを入れます(手入力したポケモンだけを分けるときは、「はじめ」と「おわり」を空のままにします)。</li>
-      <li>「グループ分けして家具を選ぶ」ボタンをクリックします。下に、グループごとのポケモンと家具が出ます。</li>
-      <li>(必要なときだけ)「結果をコピーする」ボタンで、Excel やメモ帳に貼り付けられる形で、コピーします。</li>
+      <li>「名前」の四角をクリックして、ポケモンの名前を入れます。</li>
+      <li>「好きなもの1」〜「好きなもの5」の▼をクリックして、それぞれ選びます(5つ、ちがうものを選びます)。</li>
+      <li>(わかるときだけ)「苦手」「サイズ」「好きな味」も、▼をクリックして選びます。<b>苦手</b>は、わかるなら入れてください(苦手の属性をもつ家具を、選ばないようにするため)。<b>サイズ</b>は、きゅうけいの家具の大きさを決めるのに使います(わからないときは「4」として扱います。大きいほうに合わせておくと、どのサイズのポケモンでも使えるきゅうけいが選ばれるため)。<b>好きな味</b>は、「1つ一致」で調べるときだけ使います。</li>
+      <li>「追加する」ボタンをクリックします。下の一覧に出れば、完了です。</li>
     </ol>
-    <div class="koko-pick">
-      <label for="kgFrom">はじめ</label><input id="kgFrom" class="txt" list="kgList" autocomplete="off" placeholder="例：カジッチュ">
-      <label for="kgTo">おわり</label><input id="kgTo" class="txt" list="kgList" autocomplete="off" placeholder="(空なら、いちばん最後まで)">
+    <div class="man-pick">
+      <label for="mName">名前</label><input id="mName" class="txt" type="text" autocomplete="off" placeholder="例：ニャオハ">
+      <label for="mL1">好きなもの1</label><select id="mL1" class="sel"></select>
+      <label for="mL2">好きなもの2</label><select id="mL2" class="sel"></select>
+      <label for="mL3">好きなもの3</label><select id="mL3" class="sel"></select>
+      <label for="mL4">好きなもの4</label><select id="mL4" class="sel"></select>
+      <label for="mL5">好きなもの5</label><select id="mL5" class="sel"></select>
+      <label for="mDis">苦手</label><select id="mDis" class="sel"></select>
+      <label for="mSize">サイズ</label><select id="mSize" class="sel"><option value="">(わからない)</option><option value="1">1</option><option value="2">2</option><option value="4">4</option></select>
+      <label for="mTaste">好きな味</label><select id="mTaste" class="sel"><option value="">(わからない)</option><option>あまい</option><option>からい</option><option>しぶい</option><option>すっぱい</option><option>にがい</option></select>
     </div>
-    <datalist id="kgList"></datalist>
-    <label class="chk"><input type="checkbox" id="kgMan" checked><span>手入力したポケモンも入れる(「2」で入れたポケモン)</span></label>
-    <div class="row"><button id="kgRun" type="button" disabled>グループ分けして家具を選ぶ</button><button id="kgCopy" class="sub" type="button" disabled>結果をコピーする</button></div>
-    <div class="status" id="stG">「1」で data.js を読み込むと、ボタンが押せるようになります。</div>
-    <div id="kgOut" class="koko-out"></div>
+    <div class="row"><button id="mAdd" class="man" type="button" disabled>追加する</button></div>
+    <div class="status" id="stM">「1」で data.js を読み込むと、好きなものを選べるようになります。</div>
+    <div id="mList"></div>
   </div>
 </div>
 
@@ -291,7 +291,7 @@
     $("kgList").innerHTML = gopts.join("");
   }
 
-  // ---------- 2. 手入力のポケモン ----------
+  // ---------- 4. 手入力のポケモン ----------
   var MAN_TAG = "(手入力)";
   function manMake(o){
     return { idx: 100000 + koko.man.length, name: o.name, label: o.name + MAN_TAG, likes: o.likes.slice(), dislikes: o.dislikes.slice(), taste: o.taste || "", tc: null, dc: null, live: true, size: o.size || null, manual: true };
@@ -374,7 +374,10 @@
     if (!p){ var m = /^(.+?)\s*[(（]\s*手入力\s*[)）]$/.exec(nk(v)); if (m) p = koko.byKey[nk(m[1]) + MAN_TAG]; }
     return p || { bad: v };
   }
-  function kokoBig(ps){ return Math.max.apply(null, ps.map(function(p){ return p.size || 1; })); }
+  // サイズ：サイズがわからないポケモン(手入力で「わからない」・data.js でサイズが空)は、4として扱う(2026年12月8日。どのサイズでも使えるきゅうけいを選ぶため)。
+  var MAN_SIZE = 4;
+  function sizeOf(p){ return p.size || MAN_SIZE; }
+  function kokoBig(ps){ return Math.max.apply(null, ps.map(sizeOf)); }
   function kokoHits(f, p){ return f.attrs.filter(function(a){ return p.likes.indexOf(a) >= 0; }); }
   function furSort(rest, mode){
     return function(a, b){
@@ -404,7 +407,7 @@
       if (seen[p.label]) continue; seen[p.label] = true; ps.push(p);
     }
     var err = "";
-    if (bad.length) err = "「" + esc(bad.join("」「")) + "」というポケモンが、見つかりません。一覧から選び直してください(data.js にまだいないポケモンは、「2」で手入力してください)。";
+    if (bad.length) err = "「" + esc(bad.join("」「")) + "」というポケモンが、見つかりません。一覧から選び直してください(data.js にまだいないポケモンは、「4」で手入力してください)。";
     else if (!ps.length) err = "「ポケモン1」に、ポケモンの名前を入れてください。";
     else if (ps.length > KOKO_MAX[mode]) err = (mode === "1" ? "「1つ一致」" : "「0つ完全不一致」") + "で選べるのは、" + KOKO_MAX[mode] + " 匹までです(いまは " + ps.length + " 匹)。ポケモンを減らすか、選び方を変えてください。";
     if (err){ koko.res = null; $("kokoOut").innerHTML = ""; $("kokoCopy").disabled = true; setStatus("stK", "ng", err); return; }
@@ -456,7 +459,7 @@
     // ポケモンの表
     h.push('<h3 class="sub">調べるポケモン</h3><div class="koko-wrap"><table class="koko-t"><tr><th>ポケモン</th><th>ｻｲｽﾞ</th><th>好物</th><th>苦手</th><th>好きな味(メタモンからもらう食べ物)</th><th>わかっている「おもちゃ上限」</th><th>わかっている「かざりつけ上限」</th></tr>');
     ps.forEach(function(p){
-      h.push("<tr><td>" + esc(p.name) + (p.manual ? '<span class="tag">手入力</span>' : "") + '</td><td class="c">' + esc(p.size === null ? (p.manual ? "(1として扱う)" : "") : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + "</td><td>" + esc(p.taste ? p.taste + (KOKO_FOOD[p.taste] ? "(" + KOKO_FOOD[p.taste] + ")" : "") : "(空欄)") + '</td><td class="c">' + esc(capCell(p, p.tc)) + '</td><td class="c">' + esc(capCell(p, p.dc)) + "</td></tr>");
+      h.push("<tr><td>" + esc(p.name) + (p.manual ? '<span class="tag">手入力</span>' : "") + '</td><td class="c">' + esc(p.size === null ? "(" + MAN_SIZE + "として扱う)" : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + "</td><td>" + esc(p.taste ? p.taste + (KOKO_FOOD[p.taste] ? "(" + KOKO_FOOD[p.taste] + ")" : "") : "(空欄)") + '</td><td class="c">' + esc(capCell(p, p.tc)) + '</td><td class="c">' + esc(capCell(p, p.dc)) + "</td></tr>");
     });
     h.push("</table></div>");
     if (ps.length > 1 && !zero){
@@ -513,7 +516,7 @@
     return L.join("\r\n") + "\r\n";
   }
 
-  // ---------- 4. 範囲の中のポケモンを、好物が似たグループに自動で分ける(0つ完全不一致) ----------
+  // ---------- 2. 範囲の中のポケモンを、好物が似たグループに自動で分ける(0つ完全不一致) ----------
   // グループの中の全員の「好物」「苦手」の属性を1つももたない家具を選ぶ。きゅうけいは、全員が使えるサイズ(グループのいちばん大きいサイズ以上)だけ。
   // 分け方：まだ残っているポケモンを1匹ずつ「はじめの1匹」にして、家具がそろうままで足せるポケモンを足していき(足したあとに使える家具がいちばん多く残るものから)、いちばん大きいグループを取り出す。これをくり返す。
   // まずレシピありの家具だけで分け、入れなかったポケモンは、レシピなしもふくめて分ける。それでも、使えるサイズのきゅうけいがないポケモンは、きゅうけいなしで分ける。
@@ -591,12 +594,12 @@
       range = a.name + "〜" + b.name;
     }
     if (useMan && koko.man.length){ ps = ps.concat(koko.man); range = (range ? range + "＋" : "") + "手入力 " + koko.man.length + " 匹"; }
-    if (!ps.length){ setStatus("stG", "ng", (a || b) ? "その範囲に、住めるポケモンがいません。" : "「はじめ」と「おわり」に、ポケモンの名前を入れてください(手入力したポケモンだけを分けるときは、「2」でポケモンを追加して、「手入力したポケモンも入れる」にチェックを入れてください)。"); return; }
+    if (!ps.length){ setStatus("stG", "ng", (a || b) ? "その範囲に、住めるポケモンがいません。" : "「はじめ」と「おわり」に、ポケモンの名前を入れてください(手入力したポケモンだけを分けるときは、「4」でポケモンを追加して、「手入力したポケモンも入れる」にチェックを入れてください)。"); return; }
     if (ps.length > 150){ setStatus("stG", "ng", "ポケモンが " + ps.length + " 匹います。時間がかかるので、150匹までにしてください。"); return; }
     setStatus("stG", "", "グループに分けています…");
     setTimeout(function(){
       var FU = kgFur();
-      ps.forEach(function(p){ p.km = kgMask(p.likes.concat(p.dislikes)); p.sz = p.size || 1; });
+      ps.forEach(function(p){ p.km = kgMask(p.likes.concat(p.dislikes)); p.sz = sizeOf(p); });
       var A = kgGroup(FU, ps, true, true), B = kgGroup(FU, A.bad, false, true), C = kgGroup(FU, B.bad, true, false), E = kgGroup(FU, C.bad, false, false);
       var groups = A.groups.concat(B.groups, C.groups, E.groups);
       groups.forEach(function(G){ G.set = kgPick(FU, G); G.mem.sort(function(x, y){ return x.idx - y.idx; }); });
@@ -622,7 +625,7 @@
       h.push("</table></div>");
       h.push('<div class="koko-wrap"><table class="koko-t"><tr><th>ポケモン</th><th>ｻｲｽﾞ</th><th>好物</th><th>苦手</th><th>わかっている上限(リアクションの見こみ)</th><th>結果</th></tr>');
       G.mem.forEach(function(p){
-        h.push("<tr><td>" + esc(p.name) + (p.manual ? '<span class="tag">手入力</span>' : "") + '</td><td class="c">' + esc(p.size === null ? "" : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + '</td><td class="c">' + esc(p.manual ? "(手入力)" : (kokoCapText(p) || "(まだ不明)")) + "</td><td></td></tr>");
+        h.push("<tr><td>" + esc(p.name) + (p.manual ? '<span class="tag">手入力</span>' : "") + '</td><td class="c">' + esc(p.size === null ? "(" + MAN_SIZE + "として扱う)" : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + '</td><td class="c">' + esc(p.manual ? "(手入力)" : (kokoCapText(p) || "(まだ不明)")) + "</td><td></td></tr>");
       });
       h.push("</table></div>");
     });
